@@ -1,0 +1,135 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DrainEx Guardian</title>
+
+  <!-- Chart.js library for graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Link to our CSS file -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="navbar">
+    <div class="brand">🌊 DrainEx <span>Guardian</span></div>
+    <div class="nav-right">
+      <span class="live-dot"></span>
+      <span>LIVE</span>
+      <span id="clock">--:--:--</span>
+    </div>
+  </nav>
+
+  <!-- ALERT BANNER (shown when danger) -->
+  <div class="alert-bar" id="alertBar">Alert message here</div>
+
+  <!-- 4 STAT CARDS -->
+  <div class="cards">
+
+    <div class="card" id="cardWater">
+      <div class="card-label">WATER DEPTH</div>
+      <div class="card-val" id="cWater">--</div>
+      <div class="card-unit">cm</div>
+      <div class="card-sub" id="cPct">--%</div>
+      <!-- Fill bar shows % of drain filled -->
+      <div class="fill-track">
+        <div class="fill-bar" id="fillBar"></div>
+      </div>
+    </div>
+
+    <div class="card" id="cardFlow">
+      <div class="card-label">FLOW RATE</div>
+      <div class="card-val" id="cFlow">--</div>
+      <div class="card-unit">L / min</div>
+      <div class="card-sub" id="cFlowStatus">Checking...</div>
+    </div>
+
+    <div class="card" id="cardRain">
+      <div class="card-label">RAIN STATUS</div>
+      <div class="card-val" id="cRainIcon">☀️</div>
+      <div class="card-unit" id="cRainLabel">No Rain</div>
+    </div>
+
+    <div class="card" id="cardAlert">
+      <div class="card-label">ALERT LEVEL</div>
+      <div id="alertBadge" class="badge-normal">NORMAL</div>
+      <div class="card-sub" id="alertDesc">All clear</div>
+      <div class="card-sub" id="blockageTxt">No blockage</div>
+    </div>
+
+  </div>
+
+  <!-- MAIN CONTENT: Charts + Drain Visual + Log -->
+  <div class="main-grid">
+
+    <!-- Water Level Chart -->
+    <div class="panel">
+      <div class="panel-head">📈 Water Level History</div>
+      <div class="chart-box">
+        <canvas id="waterChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Flow Rate Chart -->
+    <div class="panel">
+      <div class="panel-head">🌊 Flow Rate History</div>
+      <div class="chart-box">
+        <canvas id="flowChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Drain Visual + ThingSpeak Connect -->
+    <div class="panel">
+      <div class="panel-head">🕳️ Drain Status</div>
+      <div class="drain-wrap">
+        <div class="drain-pipe">
+          <div class="drain-fill" id="drainFill"></div>
+          <div class="drain-pct" id="drainPct">0%</div>
+        </div>
+        <div class="drain-info">
+          <div class="drow"><span>Depth</span><span id="dDepth">--</span></div>
+          <div class="drow"><span>Flow</span><span id="dFlow">--</span></div>
+          <div class="drow"><span>Rain</span><span id="dRain">No</span></div>
+          <div class="drow"><span>Alert</span><span id="dAlert">Normal</span></div>
+          <div id="blockWarn" style="display:none;color:#f85149;font-size:12px;margin-top:8px">
+            ⚠️ BLOCKAGE DETECTED
+          </div>
+        </div>
+      </div>
+      <!-- ThingSpeak connection box -->
+      <div class="ts-box">
+        <input id="tsKey"  placeholder="ThingSpeak Read API Key"/>
+        <input id="tsCh"   placeholder="Channel ID" style="max-width:100px"/>
+        <button onclick="connectTS()">Connect</button>
+      </div>
+    </div>
+
+    <!-- Event Log -->
+    <div class="panel">
+      <div class="panel-head">
+        📋 Event Log
+        <button onclick="clearLog()" class="clear-btn">Clear</button>
+      </div>
+      <div class="log-box" id="logBox"></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>Node: <b>node_1</b></span>
+    <span>Last Update: <b id="fTime">--</b></span>
+    <span>ThingSpeak: <b id="tsStatus">Not connected</b></span>
+  </div>
+
+  <!-- Link to JS file -->
+  <script src="app.js"></script>
+
+</body>
+</html>
